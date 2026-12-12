@@ -6,6 +6,7 @@ import '../providers/goal_provider.dart';
 import '../widgets/goal_card.dart';
 import 'goal_detail_screen.dart';
 import 'goal_form_screen.dart';
+import 'summary_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -41,12 +42,24 @@ class HomeScreen extends StatelessWidget {
     }
   }
 
-  @override
+    @override
   Widget build(BuildContext context) {
     final provider = context.watch<GoalProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('CelenganKu')),
+      appBar: AppBar(
+        title: const Text('CelenganKu'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.pie_chart_outline),
+            tooltip: 'Ringkasan',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SummaryScreen()),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           if (provider.goals.isNotEmpty) _SearchFilterBar(provider: provider),
