@@ -1,30 +1,17 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:celengan_ku/main.dart';
+import 'package:celengan_ku/models/goal.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('progress dan sisa target dihitung dengan benar', () {
+    final goal = Goal(
+      name: 'Laptop',
+      targetAmount: 1000,
+      deadline: DateTime(2027, 1, 1),
+      createdAt: DateTime(2026, 12, 12),
+      savedAmount: 250,
+    );
+    expect(goal.progress, 0.25);
+    expect(goal.remaining, 750);
+    expect(goal.isAchieved, false);
   });
 }
