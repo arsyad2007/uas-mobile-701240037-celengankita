@@ -1,3 +1,4 @@
+import 'goal_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -87,7 +88,12 @@ class HomeScreen extends StatelessWidget {
             final goal = provider.goals[i];
             return GoalCard(
               goal: goal,
-              onTap: () => _openForm(context, goal),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => GoalDetailScreen(goalId: goal.id!),
+                  ),
+                  ),
               onDelete: () => _confirmDelete(context, goal),
             );
           },

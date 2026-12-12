@@ -1,3 +1,4 @@
+import '../models/saving_entry.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/goal.dart';
@@ -16,6 +17,26 @@ class GoalProvider extends ChangeNotifier {
   LoadState get state => _state;
   String? get error => _error;
   int get totalSaved => _goals.fold(0, (sum, g) => sum + g.savedAmount);
+
+  List<SavingEntry> _entries = [];
+  List<SavingEntry> get entries => List.unmodifiable(_entries);
+
+  Future<void> loadEntries(int goalId) async {
+    _entries = await _db.getEntries(goalId);
+    notifyListeners();
+  }
+
+  Future<void> addEntry(SavingEntry entry) async {
+    await _db.insertEntry(entry);
+    _entries = await _db.getEntries(entry.goalId);
+    await _fetch(); // hitung ulang total tabungan tiap target
+  }
+
+  Future<void> deleteEntry(SavingEntry entry) async {
+    await _db.deleteEntry(entry.id!);
+    _entries = await _db.getEntries(entry.goalId);
+    await _fetch();
+  }
 
   /// Dipanggil saat pertama kali buka aplikasi atau tombol "Coba lagi".
   Future<void> loadGoals() async {

@@ -22,6 +22,15 @@ class Goal {
   int get remaining => (targetAmount - savedAmount).clamp(0, targetAmount);
   bool get isAchieved => savedAmount >= targetAmount;
 
+  int get monthsLeft {
+    final now = DateTime.now();
+    final m = (deadline.year - now.year) * 12 + (deadline.month - now.month);
+    return m < 1 ? 1 : m;
+  }
+  
+  /// Berapa yang harus ditabung per bulan agar target tercapai tepat waktu.
+  int get monthlyNeeded => (remaining / monthsLeft).ceil();
+
   factory Goal.fromMap(Map<String, dynamic> m) => Goal(
         id: m['id'] as int?,
         name: m['name'] as String,
