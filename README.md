@@ -24,15 +24,15 @@ CelenganKu membantu menetapkan target, mencatat setoran, dan memantau progresnya
 ## Screenshot
 | Beranda | Form dan validasi | Detail target |
 |---|---|---|
-| ![Beranda](screenshots/01-beranda.png) | ![Form](screenshots/02-form.png) | ![Detail](screenshots/03-detail.png) |
+| ![Beranda](screenshots/01-beranda.jpg) | ![Form](screenshots/02-form.jpg) | ![Detail](screenshots/03-detail.jpg) |
 
 | Setor tabungan | Ringkasan | Konfirmasi hapus |
 |---|---|---|
-| ![Setor](screenshots/04-setor.png) | ![Ringkasan](screenshots/05-ringkasan.png) | ![Hapus](screenshots/06-hapus.png) |
+| ![Setor](screenshots/04-setor.jpg) | ![Ringkasan](screenshots/05-ringkasan.jpg) | ![Hapus](screenshots/06-hapus.jpg) |
 
 | Ikon aplikasi |
 |---|
-| ![Ikon](screenshots/07-ikon.png) |
+| ![Ikon](screenshots/07-ikon.jpg) |
 
 ## Teknologi
 - Flutter [versi] dan Dart [versi], Material 3
