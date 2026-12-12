@@ -1,10 +1,10 @@
-import 'goal_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/goal.dart';
 import '../providers/goal_provider.dart';
 import '../widgets/goal_card.dart';
+import 'goal_detail_screen.dart';
 import 'goal_form_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -47,7 +47,12 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('CelenganKu')),
-      body: _buildBody(context, provider),
+      body: Column(
+        children: [
+          if (provider.goals.isNotEmpty) _SearchFilterBar(provider: provider),
+          Expanded(child: _buildBody(context, provider)),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _openForm(context),
         child: const Icon(Icons.add),
@@ -81,23 +86,67 @@ class HomeScreen extends StatelessWidget {
                 textAlign: TextAlign.center),
           );
         }
+        final goals = provider.visibleGoals;
+        if (goals.isEmpty) {
+          return const Center(child: Text('Tidak ada target yang cocok.'));
+        }
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
-          itemCount: provider.goals.length,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+          itemCount: goals.length,
           itemBuilder: (_, i) {
-            final goal = provider.goals[i];
+            final goal = goals[i];
             return GoalCard(
               goal: goal,
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (_) => GoalDetailScreen(goalId: goal.id!),
-                  ),
-                  ),
+                ),
+              ),
               onDelete: () => _confirmDelete(context, goal),
             );
           },
         );
     }
+  }
+}
+
+class _SearchFilterBar extends StatelessWidget {
+  final GoalProvider provider;
+  const _SearchFilterBar({required this.provider});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Column(
+        children: [
+          TextField(
+            onChanged: provider.setQuery,
+            decoration: InputDecoration(
+              hintText: 'Cari target...',
+              prefixIcon: const Icon(Icons.search),
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(28),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<GoalFilter>(
+              segments: const [
+                ButtonSegment(value: GoalFilter.all, label: Text('Semua')),
+                ButtonSegment(value: GoalFilter.ongoing, label: Text('Berjalan')),
+                ButtonSegment(value: GoalFilter.achieved, label: Text('Tercapai')),
+              ],
+              selected: {provider.filter},
+              onSelectionChanged: (s) => provider.setFilter(s.first),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

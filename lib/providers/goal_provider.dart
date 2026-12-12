@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/goal.dart';
 import '../services/database_helper.dart';
-
+enum GoalFilter { all, ongoing, achieved }
 enum LoadState { loading, loaded, error }
 
 class GoalProvider extends ChangeNotifier {
@@ -17,6 +17,32 @@ class GoalProvider extends ChangeNotifier {
   LoadState get state => _state;
   String? get error => _error;
   int get totalSaved => _goals.fold(0, (sum, g) => sum + g.savedAmount);
+  
+  String _query = '';
+  GoalFilter _filter = GoalFilter.all;
+  GoalFilter get filter => _filter;
+
+  int get achievedCount => _goals.where((g) => g.isAchieved).length;
+
+  List<Goal> get visibleGoals => _goals.where((g) {
+        final matchName = g.name.toLowerCase().contains(_query.toLowerCase());
+        final matchStatus = switch (_filter) {
+          GoalFilter.all => true,
+          GoalFilter.ongoing => !g.isAchieved,
+          GoalFilter.achieved => g.isAchieved,
+        };
+        return matchName && matchStatus;
+      }).toList();
+
+  void setQuery(String q) {
+    _query = q.trim();
+    notifyListeners();
+  }
+
+  void setFilter(GoalFilter f) {
+    _filter = f;
+    notifyListeners();
+  }
 
   List<SavingEntry> _entries = [];
   List<SavingEntry> get entries => List.unmodifiable(_entries);
