@@ -8,9 +8,9 @@ tidak terkumpul karena tidak ada target dan catatan menabung yang jelas.
 CelenganKu membantu menetapkan target, mencatat setoran, dan memantau progresnya.
 
 ## Identitas
-- Nama: [nama lengkapmu]
+- Nama: [Fathan Al Mu'thi Arsyad]
 - NIM: 701240037
-- Kelas: [kelasmu, misalnya SI 5C]
+- Kelas: [Kelas 5B]
 - Mata kuliah: Pemrograman Mobile (UAS)
 
 ## Fitur
